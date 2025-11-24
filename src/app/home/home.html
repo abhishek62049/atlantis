@@ -1,0 +1,236 @@
+<div class="main-container">
+  <!-- Navigation -->
+  <nav class="navbar" [class.scrolled]="navScrolled">
+    <div class="navbar-content">
+
+      <!-- LOGO -->
+      <div class="logo-section">
+        <img src="/assets/ATLANTIS-BUSINESS-SOLUTIONS-LOGO.png" alt="Logo" class="logo-img">
+       
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="desktop-menu">
+        <a class="menu-link">Home</a>
+        <a class="menu-link">Services</a>
+        <a  class="menu-link">About Us</a>
+        <a  class="menu-link">Why Us</a>
+        <a  class="menu-link">Careers </a>
+        <a  class="menu-link">Contact Us</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn" (click)="toggleMenu()">
+        <span class="menu-icon">{{ menuOpen ? '✕' : '☰' }}</span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" *ngIf="menuOpen">
+     <a class="menu-link">Home</a>
+        <a class="menu-link">Services</a>
+        <a  class="menu-link">About Us</a>
+        <a  class="menu-link">Why Us</a>
+        <a  class="menu-link">Careers </a>
+        <a  class="menu-link">Contact Us</a>
+        </div>
+  </nav>
+
+
+  <!-- Hero Section -->
+ <section class="hero-section"  data-aos="fade-down"id="home">
+     <span class="hero-badge">Healthcare Financial Excellence</span>
+  <div class="hero-content">
+
+    <!-- Left Text -->
+    <div class="hero-left">
+
+      <h1 class="hero-title">
+        <span class="title-gradient">Managing Finances</span><br>
+        <span class="title-dark">From Beginning to End</span>
+      </h1>
+
+      <p class="hero-description">
+        We provide structured financial solutions with 24/7 assistance,
+        seamless communication, and precision medical compliance.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-primary">Discover More</button>
+        <button class="btn-secondary">Contact Us</button>
+      </div>
+
+      <!-- Floating Stats -->
+      <div class="stats-ribbon">
+        <div class="stat-card">
+          <h3>500+</h3><p>Projects Delivered</p>
+        </div>
+        <div class="stat-card">
+          <h3>98%</h3><p>Client Satisfaction</p>
+        </div>
+        <div class="stat-card">
+          <h3>35+</h3><p>Healthcare Partners</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Image -->
+  <div class="hero-right">
+  <img src="/assets/care-network-healthcare-management-group-64.jpg" data-aos="fade-left" alt="Banner" class="hero-banner">
+  <div class="features-card">
+    <div class="feature-item" *ngFor="let feature of features">
+      <span class="check-icon">✓</span>
+      <span class="feature-text">{{ feature }}</span>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+  <!-- Services Section -->
+   <section id="services"  data-aos="fade-right"class="services-section">
+    <div class="section-header">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">
+        Comprehensive financial management solutions tailored to healthcare facilities
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div 
+        *ngFor="let service of services; let i = index" 
+        class="service-card"
+        [class.active]="activeServiceIndex === i"
+        (mouseenter)="setActiveService(i)">
+             <i class="bi bi-wallet2"></i>       
+        <h3 class="service-title">{{ service.title }}</h3>
+        <p class="service-subtitle">{{ service.subtitle }}</p>
+        <p class="service-description">{{ service.description }}</p>
+        <div class="service-link">
+          Read More <span class="arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+ <section id="about"  class="about-section">
+    <div class="about-content">
+      <div class="about-left"  data-aos="fade-right">
+        <div class="about-card">
+          <h3 class="about-card-title">Centered on You</h3>
+          <p class="about-card-text">
+            We focus on your requirements, personally coming down to your facility to understand how you function and how we can improve operations.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feature">
+              <span class="feature-icon"><i class="bi bi-clock-fill"></i></span> 24/7 Communication Available
+            </div>
+            <div class="about-feature">
+              <span class="feature-icon"><i class="bi bi-people-fill"></i></span> Boutique Style Service
+            </div>
+            <div class="about-feature">
+              <span class="feature-icon"><i class="bi bi-shield-fill"></i></span> Secure & Compliant
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right"  data-aos="fade-left">
+        <h2 class="about-title">
+          <span class="title-gradient">Boutique Style</span><br>
+          <span class="title-dark">Financial Healthcare Management</span>
+        </h2>
+        <p class="about-description">
+          We operate as a small company, focused on treating each client as if they are our only one.
+        </p>
+        <p class="about-text">
+          Our team is dedicated to providing personalized service that understands your unique needs and delivers solutions that work specifically for your organization.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+ <section id="contact"   data-aos="zoom-in"class="contact-section">
+  <div class="contact-container">
+
+    <h2 class="contact-heading">
+      Let’s Elevate Your Healthcare Finances
+    </h2>
+    <p class="contact-text">
+      We are ready to support your facility with reliable, smart, and secure financial management.
+    </p>
+
+    <div class="contact-details">
+      <div class="detail-item">
+        <span class="detail-icon"><i class="bi bi-geo-alt"></i></span>
+        265 E. Merrick Road, Valley Stream, NY 11580
+      </div>
+      <div class="detail-item">
+        <span class="detail-icon"><i class="bi bi-telephone-fill"></i> </span>
+       (631)292-1250
+      </div>
+    </div>
+    
+
+    <button class="btn-contact">Contact Us </button>
+
+  </div>
+</section>
+
+
+
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo & Branding -->
+    <div class="footer-section footer-brand">
+      <img src="/assets/ATLANTIS-BUSINESS-SOLUTIONS-LOGO.png" alt="logo" class="footer-logo-img">
+      <div>
+        <!-- <h3 class="footer-title">Atlantis Business Solutions</h3> -->
+        <p class="footer-subtitle">Atlantis Business Solutions functions as your comprehensive back-end financial office, efficiently managing your accounts receivable, payable and payroll.</p>
+      </div>
+    </div>
+
+    <!-- Quick Navigation -->
+    <div class="footer-section footer-links">
+      <h4 class="footer-heading">Quick Links</h4>
+      <a  class="footer-link">Home</a>
+      <a  class="footer-link">Services</a>
+      <a class="footer-link">About Us</a>
+      <a class="footer-link">Contact Us</a>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="footer-section footer-contact">
+      <h4 class="footer-heading">Contact</h4>
+      <p class="footer-text"><i class="bi bi-geo-alt"></i> Valley Stream, NY 11580</p>
+      <p class="footer-text"><i class="bi bi-telephone-fill"></i> (631)292-1250</p>
+         <p class="footer-text"><i class="bi bi-envelope-at-fill"></i> info@asllc.org</p>
+
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-section footer-social">
+      <h4 class="footer-heading">Connect</h4>
+      <div class="social-icons">
+        <span class="social-icon"><i class="bi bi-instagram"></i></span>
+        <span class="social-icon"><i class="bi bi-linkedin"></i></span>
+        <span class="social-icon"><i class="bi bi-facebook"></i></span>
+         <!-- <span class="social-icon"><i class="bi bi-envelope-at-fill"></i>info@asllc.org</span> -->
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Atlantis Business Solutions. All rights reserved.
+  </div>
+</footer>
+
+</div>
